@@ -96,3 +96,19 @@ curl -X POST http://localhost:3001/tasks \
 
 curl http://localhost:3001/tasks
 ```
+
+<!-- BEGIN cc:que-se-valora -->
+¡Hola! Soy tu tutor y estoy aquí para ayudarte a entender qué es lo que buscamos cuando corregimos tu proyecto "Api Express Task". Es importante que sepas en qué nos fijamos para que puedas enfocar tus esfuerzos.
+
+## 📋 Qué se valora
+
+Cuando revisamos tu proyecto, **lo que más pesa** es que tu API funcione tal y como se pide en el enunciado, es decir, que cumpla con todas las funcionalidades requeridas.
+
+También le damos un **peso importante** a la calidad de tu código y a cómo has estructurado tu proyecto, buscando que sea limpio, legible y bien organizado.
+
+El vídeo demo tiene un **peso importante** porque nos permite ver tu API en acción y cómo interactúas con ella, demostrando que realmente funciona.
+
+Finalmente, aunque con un **peso menor**, valoramos la documentación que incluyas y las decisiones que hayas tomado, explicando por qué hiciste las cosas de cierta manera.
+
+Recuerda que el detalle del enunciado es lo que manda para saber qué tienes que hacer, y la evaluación no penaliza por cosas que el enunciado no te haya pedido.
+<!-- END cc:que-se-valora -->
