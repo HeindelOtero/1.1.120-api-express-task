@@ -97,6 +97,57 @@ curl -X POST http://localhost:3001/tasks \
 curl http://localhost:3001/tasks
 ```
 
+## 📝 Notas de la entrega
+
+### Estructura implementada
+
+```
+src/
+  app.js                  # createApp(db): crea la app Express sin arrancarla
+  index.js                # Conecta a MongoDB y llama a app.listen()
+  db.js                   # connectToDatabase(url, dbName)
+  routes/tasks.js         # Router de /tasks: validación + CRUD
+  __tests__/tasks.test.js # 23 tests de integración (Jest + Supertest)
+jest.config.js
+.env.example
+```
+
+### Configuración
+
+El archivo `.env` es opcional; si no existe se usan estos valores (ver `.env.example`):
+
+| Variable | Por defecto |
+|----------|-------------|
+| `PORT` | `3001` |
+| `MONGO_URL` | `mongodb://localhost:27017` |
+| `MONGO_DB` | `api-express-task` |
+
+Se carga con la opción nativa de Node `--env-file-if-exists` (sin depender de `dotenv`).
+
+### Respuestas de la API
+
+| Método | Ruta | Éxito | Errores |
+|--------|------|-------|---------|
+| GET | `/health` | `200 { status: "ok" }` | — |
+| GET | `/tasks` | `200` lista (más recientes primero) | — |
+| GET | `/tasks/:id` | `200` tarea | `400` id inválido, `404` no existe |
+| POST | `/tasks` | `201` tarea creada | `400` título ausente/vacío, tipos incorrectos o JSON mal formado |
+| PUT | `/tasks/:id` | `200` tarea actualizada | `400` id inválido o sin campos válidos, `404` no existe |
+| DELETE | `/tasks/:id` | `204` sin contenido | `400` id inválido, `404` no existe |
+
+Los errores siempre devuelven `{ "error": "mensaje" }`.
+
+### Decisiones
+
+- **`createApp(db)` recibe la base de datos como parámetro** (inyección de dependencias). Así `index.js` le pasa la base real y los tests le pasan una base de pruebas, sin cambiar el código de la app.
+- **Rutas en un router aparte** (`routes/tasks.js`) para que `app.js` solo monte middlewares y rutas.
+- **Validación en una sola función** (`validateTask`) que sirve para crear (título obligatorio) y actualizar (actualización parcial, al menos un campo). Solo se guardan los campos del esquema; los demás se ignoran.
+- **`PUT` es una actualización parcial**: solo cambia los campos enviados y siempre actualiza `updatedAt`.
+- **`DELETE` responde `204`** (sin cuerpo), el código estándar cuando no hay nada que devolver.
+- **Errores async en Express 4**: Express 4 no captura las promesas rechazadas, así que cada ruta usa `asyncHandler`, que envía el error al manejador central (`500`).
+- **Tests contra MongoDB real** en una base de datos separada (`api-express-task-test`), que se vacía antes de cada test y se elimina al terminar. No tocan los datos de desarrollo.
+- **Jest con módulos ES**: se ejecuta con `node --experimental-vm-modules` desde el script `npm test`, que funciona igual en Windows, macOS y Linux.
+
 <!-- BEGIN cc:que-se-valora -->
 ¡Hola! Soy tu tutor y estoy aquí para ayudarte a entender qué es lo que buscamos cuando corregimos tu proyecto "Api Express Task". Es importante que sepas en qué nos fijamos para que puedas enfocar tus esfuerzos.
 
