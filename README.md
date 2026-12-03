@@ -1,5 +1,9 @@
 # 🔧 API de Tareas — Express + MongoDB
 
+## 🎬 Vídeo de demostración
+
+▶️ [Ver el vídeo en Google Drive](https://drive.google.com/file/d/1C8md5lOUgt2i-Da9Cr1Da2r_9LsAzx_3/view?usp=sharing)
+
 ## 🎯 Objetivo del proyecto
 
 Construir un **API REST puro** (sin frontend) con Express.js y MongoDB, y aprender a **testearlo** con Jest y Supertest. Es el contrapunto al proyecto de lista de tareas en Next.js: aquí se ve cómo funciona un backend Node.js clásico e independiente.
